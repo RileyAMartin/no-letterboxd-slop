@@ -1,0 +1,49 @@
+.viewing-list .listitem[data-nls-removed],
+.viewing-list .listitem > article.nls-collapsed {
+  display: none !important;
+}
+.viewing-list .nls-placeholder {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: #a1b4c5;
+  font:
+    13px/1.4 'Helvetica Neue',
+    Arial,
+    sans-serif;
+  min-height: 36px;
+  padding: 0 4px 0 8px;
+}
+.viewing-list .nls-placeholder span {
+  flex: 1;
+}
+.viewing-list article.production-viewing:has(> .nls-action) {
+  position: relative;
+  box-sizing: border-box;
+  padding-inline-end: 54px;
+}
+.viewing-list article.production-viewing > .nls-action {
+  position: absolute;
+  top: 50%;
+  inset-inline-end: 4px;
+  transform: translateY(-50%);
+}
+.viewing-list .nls-action {
+  display: block;
+  margin: 0 0 0 auto;
+  font:
+    500 13px/1.4 'Helvetica Neue',
+    Arial,
+    sans-serif;
+  background: none;
+  border: 0;
+  color: #72c9ef;
+  cursor: pointer;
+  padding: 6px 2px;
+}
+.viewing-list .nls-action:hover {
+  color: white;
+}
+.viewing-list .nls-action:focus-visible {
+  outline: 2px solid #72c9ef;
+}

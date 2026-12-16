@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>No Letterboxd Slop</title>
+    <link rel="stylesheet" href="/src/popup/style.css" />
+    <script type="module" src="/src/popup/index.ts"></script>
+  </head>
+  <body>
+    <header>
+      <img width="26" height="26" src="/icons/filter.svg" alt="" />
+      <h1>No Letterboxd Slop</h1>
+      <input id="enabled" type="checkbox" role="switch" aria-label="Filter reviews" checked />
+    </header>
+    <p id="save-error" role="alert" hidden>
+      Couldn’t save settings. Reopen the popup and try again.
+    </p>
+    <main id="settings">
+      <div class="between status">
+        <span id="count" role="status">Open a film or review list</span>
+        <button id="show-all" hidden>Show all</button>
+      </div>
+      <p id="regex-error" role="alert" hidden>
+        Regex filters paused on this page. A pattern took too long or could not run.
+      </p>
+      <h2>Length</h2>
+      <div id="minimums"></div>
+      <template id="minimum">
+        <div class="between row">
+          <label><input type="checkbox" /><span></span></label>
+          <input type="number" min="1" max="9999" required />
+        </div>
+      </template>
+      <p id="number-error" role="alert" hidden>Choose a whole number from 1 to 9,999.</p>
+      <h2>Content</h2>
+      <label class="row"><input type="checkbox" id="emoji" />Hide emoji-only reviews</label>
+      <button id="open-filters" class="row">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 4h14M4 8h8M6.5 12h3" /></svg>
+        Text filters <span id="total"></span>
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5" /></svg>
+      </button>
+      <h2>Filtered reviews</h2>
+      <div class="segments" role="group" aria-label="Filtered reviews">
+        <button id="collapse">Collapse</button>
+        <button id="hide" aria-describedby="hide-tip">
+          Hide completely
+          <svg viewBox="0 0 16 16" aria-hidden="true">
+            <circle cx="8" cy="8" r="6.5" />
+            <path d="M8 7.5v3.4M8 5.1v.1" />
+          </svg>
+        </button>
+        <div id="hide-tip" role="tooltip">
+          This can hide every review on a page. Use <strong>Show all</strong> to see them again.
+        </div>
+      </div>
+      <footer class="between">
+        <button id="reset">Reset defaults</button>
+        <span id="version"></span>
+      </footer>
+      <dialog id="reset-dialog" aria-labelledby="reset-title">
+        <h2 id="reset-title">Reset defaults?</h2>
+        <p>This will remove your text filters and restore all default settings.</p>
+        <form method="dialog" class="between">
+          <button value="cancel" autofocus>Cancel</button>
+          <button value="reset" class="primary">Reset defaults</button>
+        </form>
+      </dialog>
+    </main>
+    <main id="filters" hidden>
+      <button id="back" class="row">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M14 8H2m5-5L2 8l5 5" /></svg>
+        Back
+      </button>
+      <h2>Text filters</h2>
+      <ul id="filter-list"></ul>
+      <template id="filter-row">
+        <li>
+          <input type="checkbox" />
+          <button class="edit"><span></span><small></small></button>
+          <button class="remove">Remove</button>
+        </li>
+      </template>
+      <form id="editor">
+        <label>Match type<select id="type"></select></label>
+        <label
+          ><span id="text-label">Text</span>
+          <input
+            type="text"
+            id="text"
+            maxlength="512"
+            autocomplete="off"
+            spellcheck="false"
+            aria-describedby="filter-error"
+          />
+        </label>
+        <p id="filter-error" role="alert" hidden></p>
+        <label class="row"><input type="checkbox" id="case" />Case sensitive</label>
+        <div class="between">
+          <button type="button" id="cancel" hidden>Cancel</button>
+          <button id="save" class="primary" type="submit">Add filter</button>
+        </div>
+      </form>
+    </main>
+  </body>
+</html>
