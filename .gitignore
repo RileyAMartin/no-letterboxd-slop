@@ -5,5 +5,3 @@ test-results/
 .DS_Store
 artifacts/
 .venv/
-benchmarks/data/letterboxd.zip
-.ipynb_checkpoints/

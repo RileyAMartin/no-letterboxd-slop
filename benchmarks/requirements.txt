@@ -1,2 +1,0 @@
-ipykernel==7.4.0
-lingua-language-detector==2.1.1

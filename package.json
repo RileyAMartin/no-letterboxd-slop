@@ -4,6 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "benchmark": "vitest bench --run benchmarks --reporter=dot --pool=forks --execArgv=--expose-gc",
     "build": "tsc --noEmit && vite build && vite build --config vite.content.ts",
     "lint": "eslint . && prettier --check .",
     "format": "prettier --write .",
@@ -16,8 +17,10 @@
   },
   "devDependencies": {
     "@playwright/test": "^1.65.0",
+    "@types/chance": "^1.1.8",
     "@types/chrome": "^0.3.10",
     "@types/node": "^22.20.8",
+    "chance": "^1.1.13",
     "eslint": "^10.17.0",
     "prettier": "^3.10.3",
     "typescript": "^6.0.3",
